@@ -1,70 +1,45 @@
-# Getting Started with Create React App
+# SpecMatch
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**동서대학교 전공 · 게이밍 맞춤형 조립 PC 견적 계산기 및 노트북(랩탑) 비교 웹 애플리케이션**  
+**東西大学（Dongseo Univ.）専攻・ゲーミング向け自作PC見積もり＆ノートPC比較Webアプリ**
 
-## Available Scripts
+🔗 **Live Demo:** [https://sugar0307.github.io/spec-match/](https://sugar0307.github.io/spec-match/)
 
-In the project directory, you can run:
+[🇰🇷 한국어](#한국어) | [🇯🇵 日本語](#日本語)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+<a id="한국어"></a>
+## 🇰🇷 한국어
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. 프로젝트 소개
+**SpecMatch**는 대학생들이 전공(소프트웨어, 3D/CAD 등)과 게이밍 목적에 맞는 PC 및 노트북을 직관적으로 선택할 수 있도록 제작한 React 기반 웹 애플리케이션입니다.  
+단순한 부품 나열을 넘어 **전공별 필수 툴 호환성, CPU/GPU 병목 현상, 예상 소비전력, 노트북의 무게 및 소음 같은 물리적 지표**를 한눈에 비교하고 진단할 수 있습니다.
 
-### `npm test`
+### 2. 주요 기능
+* **목적별 진입 랜딩 페이지:** 다크 히어로와 2단 화이트 카드 레이아웃으로 구성하여 첫 방문자도 데스크톱 견적기와 노트북 비교기 중 원하는 메뉴로 즉시 진입할 수 있습니다.
+* **조립 데스크톱 견적 & 실시간 진단:**
+  * 전공 및 게이밍 목표에 따른 추천 프리셋 제공
+  * 부품 변경 시 총액, 예상 소비전력, 병목 현상 및 호환성 경고 실시간 계산
+  * 시세 변동에 맞춘 부품별 단가 직접 수정 및 초기화 기능
+* **노트북(랩탑) 스펙 · 물리 지표 비교:**
+  * 예산 슬라이더, 최대 무게(초경량 통학용), 도서관 저소음 필터링 지원
+  * 관심 모델을 비교함에 담아 주요 스펙을 나란히 대조
+* **이용 가이드 및 1:1 퍼스널 견적 문의:**
+  * 3단계 이용 가이드 아코디언 및 목록 외 커스텀 사양을 위한 1:1 문의 모달 제공
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 3. 기술 스택
+* **Frontend:** React (Create React App), JavaScript (ES6+), CSS3
+* **Typography & UI:** Pretendard 웹폰트, 커스텀 폼 스타일링, 반응형 그리드 레이아웃
+* **Deployment:** GitHub Pages (`gh-pages`)
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 4. 프로젝트 구조
+```text
+src/
+├── assets/          # 랜딩 카드 및 이용 가이드 이미지 에셋
+├── data/
+│   └── hardwareData.js  # 데스크톱 부품, 노트북 모델, 전공·게이밍 프리셋 데이터
+├── utils/
+│   └── analyzer.js      # 가격, 소비전력, 병목 및 호환성 진단 로직
+├── App.js           # 메인 컴포넌트 (랜딩 페이지, 견적기, 비교기, 문의 모달)
+└── App.css          # 전체 레이아웃 및 UI 스타일시트
