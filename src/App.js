@@ -1,5 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import './App.css';
+import guideStepsImg from './assets/guide-steps.png';
+import desktopCardImg from './assets/desktop-card.jpg';
+import laptopCardImg from './assets/laptop-card.jpg';
 import {
   PRICE_NOTICE,
   CONSULTATION_CONFIG,
@@ -63,6 +66,19 @@ function App() {
 
   // 상태 안내 토스트 메시지
   const [statusMsg, setStatusMsg] = useState('');
+  // 상단 이용 가이드 열림/닫힘 상태 (처음 접속 시 펼쳐두려면 false를 true로 변경)
+  const [guideOpen, setGuideOpen] = useState(false);
+  // 첫 진입 랜딩 화면 상태 & 카드 하단 추천 안내 토글
+  const [showLanding, setShowLanding] = useState(true);
+  const [recOpen, setRecOpen] = useState({ desktop: false, laptop: false });
+
+  // 랜딩 카드 클릭 시 해당 탭으로 진입
+  const enterWorkspace = (tab, openGuide = false) => {
+    setActiveTab(tab);
+    setShowLanding(false);
+    if (openGuide) setGuideOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const showToast = (msg) => {
     setStatusMsg(msg);
@@ -130,6 +146,14 @@ function App() {
     setSelectedIds(basePreset);
     setCustomPrices({});
     showToast('선택한 전공·게이밍 조건에 맞는 추천 견적을 적용했습니다.');
+  };
+// 데스크톱 + 랩탑 공통 추천 적용 핸들러
+  const handleApplyBothPresets = () => {
+    applyRecommendedPreset();
+    setMaxBudget(3000000);
+    setMaxWeight(2.5);
+    setQuietOnly(false);
+    setOsFilter('ALL');
   };
 
   // 부품 변경 핸들러
@@ -295,25 +319,193 @@ function App() {
     (maxWeight <= 1.6 || quietOnly);
 
   return (
+    <>
+      {showLanding ? (
+        <div className="sm-landing">
+          <div className="sm-landing-topbar">
+            <span className="sm-landing-brand">SpecMatch</span>
+            <span className="sm-landing-sub">동서대 전공 · 게이밍 PC 견적 및 랩탑 비교기</span>
+          </div>
+
+          <div className="sm-landing-inner">
+            {/* 좌측 다크 안내 영역 */}
+            <div className="sm-landing-left">
+              <p className="sm-landing-eyebrow">어떤 PC · 노트북을 찾으시나요?</p>
+              <h1 className="sm-landing-title">
+                동서대 맞춤
+                <br />
+                간편 스펙 매치
+              </h1>
+
+              <ul className="sm-landing-checks">
+                <li>전공별 필수 툴 및 최소 사양 자동 반영</li>
+                <li>게이밍 목표별 병목 · 소비전력 실시간 진단</li>
+                <li>통학 무게 · 저소음 물리 지표 기반 랩탑 비교</li>
+                <li>목록 외 커스텀 사양 1:1 퍼스널 견적 상담</li>
+              </ul>
+
+              <div className="sm-landing-links">
+                <button
+                  type="button"
+                  className="sm-landing-link-btn"
+                  onClick={() => enterWorkspace('desktop', true)}
+                >
+                  <span>Spec-Match 3단계 이용 가이드 보기</span>
+                  <span>›</span>
+                </button>
+                <button
+                  type="button"
+                  className="sm-landing-link-btn"
+                  onClick={() => openConsultModal('desktop')}
+                >
+                  <span>목록 외 커스텀 1:1 퍼스널 견적 문의</span>
+                  <span>›</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 우측 화이트 선택 카드 2장 */}
+            <div className="sm-landing-cards">
+              {/* 카드 1: 데스크톱 */}
+              <div className="sm-choice-card">
+                <div
+                  className="sm-choice-main"
+                  onClick={() => enterWorkspace('desktop')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && enterWorkspace('desktop')}
+                >
+                  <span className="sm-choice-badge sm-choice-badge-blue">조립 데스크톱</span>
+                  <h2 className="sm-choice-title sm-choice-title-blue">
+                    전공 · 게이밍 맞춤
+                    <br />
+                    조립PC 견적은?
+                  </h2>
+                  <p className="sm-choice-desc">추천 프리셋과 호환성 진단을 한 번에</p>
+                  <div className="sm-choice-img-box">
+                    <img src={desktopCardImg} alt="조립 데스크톱 PC" />
+                  </div>
+                  <div className="sm-choice-tags">
+                    <span>전공맞춤</span>
+                    <span>병목진단</span>
+                    <span>전력계산</span>
+                    <span>단가수정</span>
+                  </div>
+                </div>
+
+                <div className="sm-choice-footer">
+                  <button
+                    type="button"
+                    className="sm-choice-rec-btn"
+                    onClick={() =>
+                      setRecOpen((prev) => ({ ...prev, desktop: !prev.desktop }))
+                    }
+                  >
+                    <span>이런 분들께 추천드려요</span>
+                    <span>{recOpen.desktop ? '−' : '+'}</span>
+                  </button>
+                  {recOpen.desktop && (
+                    <p className="sm-choice-rec-text">
+                      자취방·기숙사에서 고사양 3D 작업, 개발, QHD 이상 게이밍을 가성비 있게
+                      구성하고 싶은 학우분들께 추천합니다.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* 카드 2: 노트북(랩탑) */}
+              <div className="sm-choice-card">
+                <div
+                  className="sm-choice-main"
+                  onClick={() => enterWorkspace('laptop')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && enterWorkspace('laptop')}
+                >
+                  <span className="sm-choice-badge sm-choice-badge-dark">노트북 · 랩탑</span>
+                  <h2 className="sm-choice-title">
+                    통학 · 강의실용
+                    <br />
+                    나에게 맞는 노트북은?
+                  </h2>
+                  <p className="sm-choice-desc">예산 · 무게 · 소음 필터로 모델 비교</p>
+                  <div className="sm-choice-img-box">
+                    <img src={laptopCardImg} alt="노트북 랩탑" />
+                  </div>
+                  <div className="sm-choice-tags">
+                    <span>초경량</span>
+                    <span>저소음</span>
+                    <span>예산필터</span>
+                    <span>비교함</span>
+                  </div>
+                </div>
+
+                <div className="sm-choice-footer">
+                  <button
+                    type="button"
+                    className="sm-choice-rec-btn"
+                    onClick={() =>
+                      setRecOpen((prev) => ({ ...prev, laptop: !prev.laptop }))
+                    }
+                  >
+                    <span>이런 분들께 추천드려요</span>
+                    <span>{recOpen.laptop ? '−' : '+'}</span>
+                  </button>
+                  {recOpen.laptop && (
+                    <p className="sm-choice-rec-text">
+                      강의실·도서관 휴대성이 중요하거나, 정해진 예산 안에서 전공 적합도가 가장
+                      높은 노트북을 빠르게 고르고 싶은 학우분들께 추천합니다.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
     <div className="sm-container">
       {/* 상단 헤더 */}
       <header className="sm-header">
         <div className="sm-brand">
-          <h1>SpecMatch</h1>
+          <h1 onClick={() => setShowLanding(true)} style={{ cursor: 'pointer' }}>SpecMatch</h1>
           <span className="sm-subtitle">동서대 전공 · 게이밍 PC 견적 및 랩탑 비교기</span>
         </div>
-        <button
-          type="button"
-          className="sm-btn sm-btn-primary"
-          onClick={() => openConsultModal(activeTab === 'laptop' ? 'laptop' : 'desktop')}
-        >
-          1:1 퍼스널 견적 문의
-        </button>
       </header>
 
       {/* 토스트 알림 */}
       {statusMsg && <div className="sm-toast">{statusMsg}</div>}
+{/* 상단 이용 가이드 (접기/펼치기) */}
+      <section className="sm-guide-box">
+        <button
+          type="button"
+          className="sm-guide-toggle"
+          onClick={() => setGuideOpen((prev) => !prev)}
+          aria-expanded={guideOpen}
+        >
+          <span className="sm-guide-title">
+            <span className="sm-guide-badge">이용 가이드</span>
+            Spec-Match 처음 사용하시나요? 3단계 사용 방법 보기
+          </span>
+          <span className="sm-guide-arrow">
+            {guideOpen ? '접기 ▲' : '펼치기 ▼'}
+          </span>
+        </button>
 
+        {guideOpen && (
+          <div className="sm-guide-body">
+            <div className="sm-guide-img-wrap">
+              <img
+                src={guideStepsImg}
+                alt="Spec-Match 3단계 이용 가이드: 1. 전공 및 게이밍 조건 선택, 2. 데스크톱 및 랩탑 비교, 3. 비교함 및 1:1 문의"
+                className="sm-guide-img"
+              />
+            </div>
+            <div className="sm-guide-footnote">
+              ※ 표시 단가는 참고용 예상 시세이며, 실제 구매 시점의 오픈마켓·조립몰 가격에 따라 달라질 수 있습니다.
+            </div>
+          </div>
+        )}
+      </section>
       {/* 공통 조건 선택 패널 (전공 + 게이밍) */}
       <section className="sm-condition-bar">
         <div className="sm-field">
@@ -363,6 +555,18 @@ function App() {
             </button>
           )}
         </div>
+        <div className="sm-condition-actions">
+          <span className="sm-condition-hint">
+            선택한 조건에 맞춰 데스크톱 견적과 랩탑 추천 순위를 적용합니다.
+          </span>
+          <button
+            type="button"
+            className="sm-btn sm-btn-accent"
+            onClick={handleApplyBothPresets}
+          >
+            맞춤 데스크톱 · 랩탑 추천 적용
+          </button>
+        </div>
       </section>
 
       {/* 메인 탭 네비게이션 */}
@@ -397,13 +601,6 @@ function App() {
             <div className="sm-panel-head">
               <h2>부품 구성 및 단가 설정 (AM5 / DDR5)</h2>
               <div className="sm-btn-group">
-                <button
-                  type="button"
-                  className="sm-btn sm-btn-accent"
-                  onClick={applyRecommendedPreset}
-                >
-                  조건 맞춤 프리셋 불러오기
-                </button>
                 {Object.keys(customPrices).length > 0 && (
                   <button
                     type="button"
@@ -820,16 +1017,29 @@ function App() {
 
       {/* 하단 푸터 */}
       <footer className="sm-footer">
-        <div>SpecMatch · 동서대학교 학부생용 PC/랩탑 견적 비교 도구</div>
-        <button
-          type="button"
-          className="sm-link-btn"
-          onClick={() => openConsultModal(activeTab === 'laptop' ? 'laptop' : 'desktop')}
-        >
-          {CONSULTATION_CONFIG.buttonLabel} 
-        </button>
-      </footer>
+  <div className="sm-footer-info">
+    <div>
+      <strong>SpecMatch</strong> · 동서대학교 학부생용 PC/랩탑 견적 비교 도구
+    </div>
+    <p className="sm-footer-notice">
+      본 서비스는 동서대학교 공식 사이트가 아니며, 표기된 가격 및 스펙은 참고용 기준입니다.
+    </p>
+    <div className="sm-footer-copy">
+      © 2026 SpecMatch. All rights reserved.
+    </div>
+  </div>
+  <button
+    type="button"
+    className="sm-link-btn"
+    onClick={() => openConsultModal(activeTab === 'laptop' ? 'laptop' : 'desktop')}
+  >
+    {CONSULTATION_CONFIG.buttonLabel}
+  </button>
+</footer>
 
+      
+    </div>
+      )}
       {/* ==================== 1:1 견적 문의 모달 ==================== */}
       {consultOpen && (
         <div className="sm-modal-backdrop" onClick={() => setConsultOpen(false)}>
@@ -882,7 +1092,7 @@ function App() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
 

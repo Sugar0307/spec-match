@@ -179,26 +179,13 @@ export function evaluateLaptop(laptop, { majorId, gamingId, maxWeight, quietOnly
 }
 
 // 1:1 퍼스널 견적 문의용 요약 텍스트 자동 생성기
-export function buildInquiryTemplate({ mode, majorId, gamingId, desktopSummary, laptopName }) {
-  const major = MAJOR_PROFILES.find((m) => m.id === majorId) || MAJOR_PROFILES[0];
-  const gaming = GAMING_PRESETS.find((g) => g.id === gamingId) || GAMING_PRESETS[0];
-
-  const lines = [
+export function buildInquiryTemplate() {
+  return [
     '[SpecMatch 1:1 퍼스널 견적 문의]',
-    `- 소속/전공 프로필: ${major.label}`,
-    `- 게이밍 목표: ${gaming.label}`,
-    `- 관심 유형: ${mode === 'desktop' ? '조립 데스크톱' : '노트북(랩탑)'}`,
-  ];
-
-  if (mode === 'desktop' && desktopSummary) {
-    lines.push(`- 현재 구성 견적: ${desktopSummary}`);
-  }
-  if (mode === 'laptop' && laptopName) {
-    lines.push(`- 관심 랩탑 모델: ${laptopName}`);
-  }
-
-  lines.push('- 희망 예산: (예: 180만 원 이내)');
-  lines.push('- 추가 요청사항: (예: 화이트 감성 / 기존 SSD 재활용 / 특정 특가 제품 문의 등)');
-
-  return lines.join('\n');
+    '- 소속 프로필: ',
+    '- 게이밍 목표: ',
+    '- 관심 유형: ',
+    '- 희망 예산: ',
+    '- 추가 요청사항: ',
+  ].join('\n');
 }

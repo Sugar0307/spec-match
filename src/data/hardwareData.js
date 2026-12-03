@@ -5,7 +5,7 @@ export const CONSULTATION_CONFIG = {
   buttonLabel: '자세한 퍼스널 견적 문의 (관리자 1:1 견적문의)',
   subNotice: '답변에 다소 시간이 걸릴 수 있습니다. 프리셋에 없는 사양(4K 240Hz, 화이트/어항 감성, 기존 부품 재활용, 특가 딜 점검 등)도 편하게 문의하세요.',
   // 추후 구글 폼 또는 카카오톡 오픈채팅 URL로 교체하세요.
-  contactUrl: 'https://forms.gle/your-form-link-here',
+  contactUrl: 'https://open.kakao.com/o/sRKfZLZi',
 };
 
 // 동서대학교 6대 전공 하드웨어 프로필
