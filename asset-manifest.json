@@ -1,15 +1,16 @@
 {
   "files": {
-    "main.css": "/DSU-ai-learning-planner-react/static/css/main.354fac8a.css",
-    "main.js": "/DSU-ai-learning-planner-react/static/js/main.b849fe00.js",
-    "static/js/453.50a30682.chunk.js": "/DSU-ai-learning-planner-react/static/js/453.50a30682.chunk.js",
-    "index.html": "/DSU-ai-learning-planner-react/index.html",
-    "main.354fac8a.css.map": "/DSU-ai-learning-planner-react/static/css/main.354fac8a.css.map",
-    "main.b849fe00.js.map": "/DSU-ai-learning-planner-react/static/js/main.b849fe00.js.map",
-    "453.50a30682.chunk.js.map": "/DSU-ai-learning-planner-react/static/js/453.50a30682.chunk.js.map"
+    "main.css": "/spec-match/static/css/main.50bf8ea7.css",
+    "main.js": "/spec-match/static/js/main.1aa695dd.js",
+    "static/media/guide-steps.png": "/spec-match/static/media/guide-steps.f727ad7190b94bcd86fa.png",
+    "static/media/laptop-card.jpg": "/spec-match/static/media/laptop-card.480ee3c27e5b5b047a88.jpg",
+    "static/media/desktop-card.jpg": "/spec-match/static/media/desktop-card.728b5e52338d3df4cca3.jpg",
+    "index.html": "/spec-match/index.html",
+    "main.50bf8ea7.css.map": "/spec-match/static/css/main.50bf8ea7.css.map",
+    "main.1aa695dd.js.map": "/spec-match/static/js/main.1aa695dd.js.map"
   },
   "entrypoints": [
-    "static/css/main.354fac8a.css",
-    "static/js/main.b849fe00.js"
+    "static/css/main.50bf8ea7.css",
+    "static/js/main.1aa695dd.js"
   ]
 }
