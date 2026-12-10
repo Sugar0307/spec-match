@@ -1,16 +1,16 @@
 {
   "files": {
     "main.css": "/spec-match/static/css/main.50bf8ea7.css",
-    "main.js": "/spec-match/static/js/main.1aa695dd.js",
+    "main.js": "/spec-match/static/js/main.702a69e1.js",
     "static/media/guide-steps.png": "/spec-match/static/media/guide-steps.f727ad7190b94bcd86fa.png",
     "static/media/laptop-card.jpg": "/spec-match/static/media/laptop-card.480ee3c27e5b5b047a88.jpg",
     "static/media/desktop-card.jpg": "/spec-match/static/media/desktop-card.728b5e52338d3df4cca3.jpg",
     "index.html": "/spec-match/index.html",
     "main.50bf8ea7.css.map": "/spec-match/static/css/main.50bf8ea7.css.map",
-    "main.1aa695dd.js.map": "/spec-match/static/js/main.1aa695dd.js.map"
+    "main.702a69e1.js.map": "/spec-match/static/js/main.702a69e1.js.map"
   },
   "entrypoints": [
     "static/css/main.50bf8ea7.css",
-    "static/js/main.1aa695dd.js"
+    "static/js/main.702a69e1.js"
   ]
 }
