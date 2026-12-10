@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import './App.css';
 import guideStepsImg from './assets/guide-steps.png';
 import desktopCardImg from './assets/desktop-card.jpg';
@@ -57,8 +57,23 @@ function App() {
   const [quietOnly, setQuietOnly] = useState(false);
   const [osFilter, setOsFilter] = useState('ALL');
 
-  // 비교함 상태 (최대 3개)
-  const [compareItems, setCompareItems] = useState([]);
+// 비교함 상태 (최대 3개) - localStorage 연동
+  const [compareItems, setCompareItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem('specmatch_compare_items');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('specmatch_compare_items', JSON.stringify(compareItems));
+    } catch {
+      // 시크릿 모드 등으로 저장이 제한된 경우 무시
+    }
+  }, [compareItems]);
 
   // 1:1 견적 문의 모달 상태
   const [consultOpen, setConsultOpen] = useState(false);
@@ -1019,8 +1034,8 @@ function App() {
       <footer className="sm-footer">
   <div className="sm-footer-info">
     <div>
-      <strong>SpecMatch</strong> · 동서대학교 학부생용 PC/랩탑 견적 비교 도구
-    </div>
+      <strong>SpecMatch</strong> · 동서대학교 학부생용 PC/랩탑 견적 비교 도구 · 20250798 소프트웨어전공 김다인
+      </div>
     <p className="sm-footer-notice">
       본 서비스는 동서대학교 공식 사이트가 아니며, 표기된 가격 및 스펙은 참고용 기준입니다.
     </p>
