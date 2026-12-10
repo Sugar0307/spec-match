@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# SpecMatch
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**동서대학교 전공 · 게이밍 맞춤형 조립 PC 견적 계산기 및 노트북(랩탑) 비교 웹 애플리케이션**  
+**東西大学（Dongseo Univ.）専攻・ゲーミング向け自作PC見積もり＆ノートPC比較Webアプリ**
 
-## Available Scripts
+🔗 **Live Demo:** https://sugar0307.github.io/spec-match/
 
-In the project directory, you can run:
+[🇰🇷 한국어](#-한국어) | [🇯🇵 日本語](#-日本語)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🇰🇷 한국어
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. 프로젝트 소개
+**SpecMatch**는 대학생들이 전공(소프트웨어, 3D/CAD 등)과 게이밍 목적에 맞는 PC 및 노트북을 직관적으로 선택할 수 있도록 제작한 React 기반 웹 애플리케이션입니다.  
+단순한 부품 나열을 넘어 **전공별 필수 툴 호환성, CPU/GPU 병목 현상, 예상 소비전력, 노트북의 무게 및 소음 같은 물리적 지표**를 한눈에 비교하고 진단할 수 있습니다.
 
-### `npm test`
+### 2. 주요 기능
+* **목적별 진입 랜딩 페이지:** 다크 히어로와 2단 화이트 카드 레이아웃으로 구성하여 첫 방문자도 데스크톱 견적기와 노트북 비교기 중 원하는 메뉴로 즉시 진입할 수 있습니다.
+* **조립 데스크톱 견적 & 실시간 진단:**
+  * 전공 및 게이밍 목표에 따른 추천 프리셋 제공
+  * 부품 변경 시 총액, 예상 소비전력, 병목 현상 및 호환성 경고 실시간 계산
+  * 시세 변동에 맞춘 부품별 단가 직접 수정 및 초기화 기능
+* **노트북(랩탑) 스펙 · 물리 지표 비교:**
+  * 예산 슬라이더, 최대 무게(초경량 통학용), 도서관 저소음 필터링 지원
+  * 관심 모델을 비교함에 담아 주요 스펙을 나란히 대조
+* **이용 가이드 및 1:1 퍼스널 견적 문의:**
+  * 3단계 이용 가이드 아코디언 및 목록 외 커스텀 사양을 위한 1:1 문의 모달 제공
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 3. 기술 스택
+* **Frontend:** React (Create React App), JavaScript (ES6+), CSS3
+* **Typography & UI:** Pretendard 웹폰트, 커스텀 폼 스타일링, 반응형 그리드 레이아웃
+* **Deployment:** GitHub Pages (`gh-pages`)
 
-### `npm run build`
+### 4. 프로젝트 구조
+* `src/assets/` : 랜딩 카드 및 이용 가이드 이미지 에셋
+* `src/data/hardwareData.js` : 데스크톱 부품, 노트북 모델, 전공·게이밍 프리셋 데이터
+* `src/utils/analyzer.js` : 가격, 소비전력, 병목 및 호환성 진단 로직
+* `src/App.js` : 메인 컴포넌트 (랜딩 페이지, 견적기, 비교기, 문의 모달)
+* `src/App.css` : 전체 레이아웃 및 UI 스타일시트
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 5. 로컬 실행 및 배포
+1. 저장소 클론: `git clone https://github.com/Sugar0307/spec-match.git` 후 `cd spec-match`
+2. 의존성 설치: `npm install`
+3. 개발 서버 실행: `npm start`
+4. GitHub Pages 배포: `npm run deploy`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 6. UI/UX 개선 및 트러블슈팅
+* **조건부 렌더링과 모달 스코프 분리:** 랜딩 화면에서 1:1 문의 모달을 호출할 때 작업 화면 컨테이너 내부에 모달이 종속되어 표시되지 않던 문제를 파악하고, 모달을 조건부 분기 바깥(최상위 Fragment)으로 분리하여 어느 화면에서나 즉시 열리도록 개선했습니다.
+* **카드 레이아웃 높이 일관성 확보:** 태그 줄바꿈으로 인해 데스크톱·노트북 카드의 높이가 어긋나는 현상을 `align-items: stretch` 및 Flex 수직 확장(`flex: 1`)으로 해결하여 반응형 환경에서도 균일한 그리드를 유지했습니다.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🇯🇵 日本語
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. プロジェクト概要
+**SpecMatch**は、大学生が自身の専攻（ソフトウェア開発、3D/CADなど）やゲーミング用途に最適なPC・ノートPCを直感的に選べるよう開発したReactベースのWebアプリケーションです。  
+単なるパーツ一覧の表示にとどまらず、**専攻ごとの必須ツール互換性、CPU/GPUボトルネック診断、推定消費電力、ノートPCの重量や静音性といった物理的指標**を一目で比較・診断できる点が特徴です。
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 2. 主な機能
+* **目的別ランディングページ:** ダークトーンのヒーローセクションと2カラムのホワイトカードを採用し、初めて訪れるユーザーでも「自作デスクトップ見積もり」または「ノートPC比較」へ迷わず遷移できる導線を設計しました。
+* **自作デスクトップPC見積もり＆リアルタイム診断:**
+  * 専攻・ゲーミング目標に応じたおすすめプリセットの自動適用
+  * パーツ変更に伴う合計金額、推定消費電力、ボトルネック・互換性警告のリアルタイム算出
+  * 市場価格の変動に対応したパーツ単価の手動編集およびリセット機能
+* **ノートPCスペック・物理指標比較:**
+  * 予算スライダー、最大重量（通学向け軽量モデル）、図書館向け静音フィルターを搭載
+  * 気になるモデルを比較リストに追加し、スペックを横並びで比較可能
+* **利用ガイド＆1:1パーソナル見積もり相談:**
+  * 3ステップの利用ガイド（アコーディオン形式）と、リスト外のカスタム構成に対応する1:1相談モーダルを実装
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 3. 技術スタック
+* **Frontend:** React (Create React App), JavaScript (ES6+), CSS3
+* **Typography & UI:** Pretendard Webフォント、カスタムフォームスタイリング、レスポンシブグリッドレイアウト
+* **Deployment:** GitHub Pages (`gh-pages`)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 4. ディレクトリ構成
+* `src/assets/` : ランディングカードおよび利用ガイド用画像アセット
+* `src/data/hardwareData.js` : デスクトップパーツ、ノートPC、専攻・ゲーミングプリセットデータ
+* `src/utils/analyzer.js` : 価格・消費電力計算、ボトルネックおよび互換性診断ロジック
+* `src/App.js` : メインコンポーネント（ランディング、見積もり、比較、相談モーダル）
+* `src/App.css` : 全体レイアウトおよびUIスタイルシート
 
-## Learn More
+### 5. ローカル環境での起動・デプロイ
+1. リポジトリのクローン: `git clone https://github.com/Sugar0307/spec-match.git` 実行後 `cd spec-match`
+2. パッケージのインストール: `npm install`
+3. 開発サーバーの起動: `npm start`
+4. GitHub Pagesへのデプロイ: `npm run deploy`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 6. UI/UX改善・トラブルシューティング
+* **条件付きレンダリングとモーダルのスコープ分離:** ランディング画面から1:1相談モーダルを呼び出す際、モーダルが作業画面コンテナ内に依存していたため即座に表示されない不具合を特定しました。モーダルを条件分岐の外側（最上位Fragment）へ移動することで、どの画面からでも即座に表示されるよう改善しました。
+* **カードレイアウトの高さ統一:** タグの折り返しによってデスクトップ・ノートPCカードの高さが不揃いになる課題を、`align-items: stretch` と Flexboxの伸縮設定（`flex: 1`）によって解消し、レスポンシブ環境でも整ったグリッドを維持しています。
